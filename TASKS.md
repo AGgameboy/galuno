@@ -18,7 +18,8 @@ GALUNO（暫定名称）、毎日育てる自分だけの美術館、モノを�
 資料間の整合性確認、既存テスト実行、結果と未確認事項をWORK_REPORT.mdに記録、TASK状態更新、mainへ反映。次TASKは監督チャットが登録する。
 
 ## TASK-004 — 個人展示室の設計・競合比較
-状態: READY
+状態: DONE
+作業報告: [WORK_REPORT.md](WORK_REPORT.md#task-004-個人展示室の設計競合比較)
 対象: main
 前提: TASK-003 DONE。TASK-001未完了につき名称は暫定。正式ロゴ・公開・本体実装は対象外。
 
