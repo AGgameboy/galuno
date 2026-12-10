@@ -13,3 +13,21 @@ TASK-003 では、指定候補の公開掲載情報を照合した。App Store �
 | Whaphotos | 米国 App Store の候補名検索で一致する掲載を特定できず、運営元と機能は未検証。 | [米国 App Store 検索](https://itunes.apple.com/search?term=Whaphotos&entity=software&country=us&limit=12) |
 
 1日1件・日替わりのお題は複数候補で重なる。OneShotDally ではフォロワー数非表示も重なるため、実際の画面や公開プロフィールまで比較対象に含める。モノを軸にした自己表現と個人展示室については、所蔵品を扱うサービスも比較する。未特定の掲載は、運営元や配信地域が分かり次第再調査する。
+
+## TASK-004 個人展示の比較
+
+確認日 2026-12-10（UTC）。公式サイト、運営元の掲載情報、開発元の App Store 説明、公式ヘルプを参照。外観は資料で説明された表示形式を指す。実機の操作、細部の視覚的類似、商標は未検証。
+
+| サービス | 展示構造・外観 | 分類・並べ替え | 公開範囲 | 評価 | 投稿導線 |
+| --- | --- | --- | --- | --- | --- |
+| Muuseo | 運営元は「クラウドミュージアム」「モノ日記」でコレクション等の投稿を説明。主催者資料は個人の収集品の展示を説明。現行画面・外観は未確認。 | 分類・並べ替えとも未確認。 | 公開設定の単位・既定値は未確認。 | 投稿・交流機能の記載あり。反応の種類・表示は未確認。 | Web 上の管理と投稿を確認。現行画面の手順は未確認。 |
+| Shootbox | 個人の履歴は写真のカレンダー。お題はチケット風、写真カードを裏返すと詳細を表示。 | カレンダーは日付軸。コミュニティとフォロー中のフィードは直近7日をランダム表示。個人の分類・手動順は未確認。 | 他者の写真をフィードで閲覧可能。作品ごとの公開設定は未確認。 | いいね数をカード詳細に表示。 | 共通のお題に日付が変わるまでに1枚。カメラ・ライブラリに対応。 |
+| What We Saw | 個人の写真コレクションと、お題単位の共同モザイク。写真単体とも切り替えられる。 | 共同展示はお題単位。個人の分類と並べ替えは未確認。 | 匿名の共同展示。承認済み投稿で公開時に共同ギャラリーの閲覧が解放される。個人展示の一般公開と設定は未確認。 | 写真への拍手。件数の表示や順位は未確認。 | 共通のお題を撮影し、締め切り前に提出。公開時に共同展示を閲覧。 |
+| hobbyDB | 所有品管理と Showcase を分ける。個別アイテム表示、フォルダー表示ではリストと所属外の品を表示。 | 任意のリストと階層。フォルダー内でリストの表示位置を設定。個別作品の手動順は未確認。 | アイテムごとに公開／非公開。既定は公開で、公開品が Showcase に出る。リストも非公開にできる。 | 所有品管理に価格の推定値あり。来場者による作品評価は未確認。 | データベース検索結果・品目ページ・マーケットプレイスから所有品に追加。 |
+
+- Muuseo の本体トップと /home は HTTP 403。運営元発表と企業 PR で機能の範囲を確認し、出展主催者の発表で展示用途を補足した。[運営元発表](https://www.atpress.ne.jp/news/277216) · [運営元の企業 PR](https://www.green-japan.com/company/6323/pr) · [主催者発表](https://prtimes.jp/main/html/rd/p/000000217.000009448.html) · [本体サイト](https://muuseo.com/)
+- Shootbox の表示形式と投稿規則は開発元説明に基づく。[公式サイト](https://shootbox.app/) · [App Store](https://apps.apple.com/us/app/shootbox-by-shoebox/id6760217170)
+- What We Saw の閲覧条件と拍手は開発元説明に基づく。[公式サイト](https://whatwesaw.hyperdesigned.dev/) · [App Store](https://apps.apple.com/us/app/what-we-saw-daily-photo-quest/id6797252874)
+- hobbyDB の比較は公式ヘルプに基づく。[展示形式](https://www.hobbydb.com/help/showcase/folder-list-and-items-view) · [リスト](https://www.hobbydb.com/help/collection-management/how-to-create-and-manage-lists) · [公開設定](https://www.hobbydb.com/help/collection-management/collection-privacy-whats-public-and-whats-private) · [追加方法](https://www.hobbydb.com/help/collection-management/adding-to-your-collection) · [所有品管理](https://www.hobbydb.com/help/collection-management/collection-management)
+
+個人の博物館という比喩は Muuseo と、展示の分類・階層は hobbyDB と重なる。日替わりのお題は両写真アプリと重なる。GALUNO の検証仮説は、任意のお題と1日1品を入口に、持ち物ごとの短い展示ラベルを積み重ねる体験。詳細は [個人展示室の設計案](EXHIBITION_DESIGN.md)。
