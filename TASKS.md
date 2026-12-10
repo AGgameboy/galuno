@@ -3,7 +3,8 @@
 運用: AGが承認、監督チャットが指示登録・検証、Codexが実行・報告。最新の READY TASK を取得し、完了後は WORK_REPORT.md に変更・テスト・未確認事項・コミットを記録する。既存指示と履歴を消さない。
 
 ## TASK-003 — 開発管理基盤整備
-状態: READY
+状態: DONE
+作業報告: [WORK_REPORT.md](WORK_REPORT.md#task-003-開発管理基盤整備)
 対象: main
 TASK-001 名称・商標調査は未完了。TASK-002 リポジトリ作成・初期基盤はコミット 2d97b8f 確認済み。CI成功はCodex報告、監督側未検証。
 
