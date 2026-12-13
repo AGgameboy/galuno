@@ -9,5 +9,5 @@
 | TASK-003 開発管理基盤整備 | 実績は [作業報告](../WORK_REPORT.md) を参照。 |
 | TASK-004 個人展示室の設計・競合比較 | [設計案](EXHIBITION_DESIGN.md)を作成。推奨案の採否は AG 承認待ち。 |
 | TASK-005 クラシックテーマ試作 | 静的配信準備・ローカル検証済み。GitHub Pages の利用可否と設定は確認待ち。[試作手順](EXHIBITION_DESIGN.md#task-005-クラシックテーマ試作) |
-| TASK-006 実物写真展示 | [出典・ライセンス確認済みの9点](../previews/classic/credits.html)を試作に反映。外観の採否は AG 承認待ち。 |
+| TASK-006 実物写真展示 | [出典・ライセンス確認済みの9点](../previews/classic/credits.html)を[公開試作](https://aggameboy.github.io/galuno/)に反映し、HTTP 応答と画像表示を確認。外観の採否は AG 承認待ち。 |
 | Web 版の仕様検討 | [基本仕様](PRODUCT_SPEC.md) を出発点とする。展示棚と評価などの未決事項は、競合調査と承認を経て確定する。実装・公開は別途作業登録を待つ。 |
