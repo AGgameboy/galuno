@@ -99,3 +99,12 @@ Chromium の詳細画面。[320px・縦長](screenshots/detail-final-320.png) ·
 端末写真は一時的なオブジェクト URL で読み込み、デコード後に URL を解放する。元写真と編集状態はページ内のメモリーで扱う。対応上限は20 MB・4800万画素。画像処理は位置情報除去・顔検知・安全検査の代替ではなく、画面にも未実施と明記した。写真分類のルールと枠の扱いは案内のみ。加工の種類・強度と画面外観は AG 承認待ち。
 
 許諾済みサンプルによるスクリーンショット。[320px](screenshots/editor-320.png) · [390px](screenshots/editor-390.png) · [768px](screenshots/editor-768.png) · [完了画面](screenshots/editor-review-390.png)
+
+### TASK-008 追加修正の描画検証
+
+編集画面では、確定した額縁・台紙の画像をデコードしてから差し替える。額縁は編集画面専用の重ね描画で、既存原画の四隅を縦横同率で保ち、辺だけを反復して描く。台紙は写真の背面に置く。一覧・詳細の原画と描画には変更を加えていない。
+
+次の画像は、右上チェックを押す前に撮影した実描画。各画像は縦長・横長・正方形ごとに額縁3種と台紙4種を掲載する。フレームごとに同じ台紙、台紙ごとに同じ額縁のスクリーンショットを比較し、額縁の外周と写真に隣接する台紙の領域を別々に確認した。
+
+- Chromium の描画証跡。[320px](screenshots/editor-live-chromium-320.jpg) · [390px](screenshots/editor-live-chromium-390.jpg) · [768px](screenshots/editor-live-chromium-768.jpg)
+- Linux WebKit の描画証跡。[320px](screenshots/editor-live-webkit-320.jpg) · [390px](screenshots/editor-live-webkit-390.jpg) · [768px](screenshots/editor-live-webkit-768.jpg)

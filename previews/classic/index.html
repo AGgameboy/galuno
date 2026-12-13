@@ -61,9 +61,13 @@
       <div class="editor-panel editor-preview" id="editor-preview" hidden>
         <h2>詳細プレビュー</h2>
         <div class="detail-stage">
-          <div class="detail-frame"><div class="detail-mat">
-            <canvas class="detail-photo" id="editor-detail-canvas" role="img" aria-label="編集後の写真"></canvas>
-          </div></div>
+          <div class="detail-frame editor-detail-frame" id="editor-detail-frame">
+            <div class="detail-mat editor-detail-mat">
+              <img id="editor-detail-mat-image" alt="">
+              <canvas class="detail-photo" id="editor-detail-canvas" role="img" aria-label="編集後の写真"></canvas>
+            </div>
+            <canvas id="editor-frame-layer" class="editor-frame-layer" aria-hidden="true"></canvas>
+          </div>
         </div>
         <div id="editor-square-preview" hidden>
           <h3>一覧プレビュー</h3>

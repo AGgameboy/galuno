@@ -88,7 +88,18 @@ nav [hidden] { display: none; }
 .editor-status:empty { display: none; }
 .editor-preview { display: grid; justify-items: center; }
 .editor-preview > h2 { justify-self: start; }
-.editor-preview .detail-photo { max-height: 34dvh; }
+.editor-preview .detail-photo { position: relative; max-height: 34dvh; }
+.editor-detail-frame::after { content: none; }
+.editor-detail-mat { position: relative; overflow: hidden; background: none; }
+.editor-detail-mat > img, .editor-frame-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.editor-detail-mat > img { object-fit: cover; }
+.editor-detail-mat > img:not([src]) { visibility: hidden; }
 .editor-square { width: min(120px, 100%); margin: 8px auto 14px; }
 .editor-square canvas { width: 85%; height: 85%; object-fit: contain; }
 .editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }

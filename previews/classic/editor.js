@@ -13,12 +13,18 @@
   const brightness = get('editor-brightness');
   const saturation = get('editor-saturation');
   const detailCanvas = get('editor-detail-canvas');
+  const detailFrame = get('editor-detail-frame');
+  const frameLayer = get('editor-frame-layer');
+  const detailMatImage = get('editor-detail-mat-image');
   const squareCanvas = get('editor-square-canvas');
   const squareFrame = get('editor-square-frame');
   const squareMat = get('editor-square-mat');
   const ratios = { square: 1, portrait: 3 / 4, landscape: 4 / 3 };
   let original;
   let selection = 0;
+  let pendingDecoration;
+  let paintedDecoration;
+  const decodedAssets = new Map();
 
   function status(message) {
     get('editor-status').textContent = message;
@@ -42,6 +48,11 @@
   function resetDraft() {
     selection++;
     original = undefined;
+    pendingDecoration = paintedDecoration = undefined;
+    frameLayer.width = frameLayer.height = 1;
+    detailMatImage.removeAttribute('src');
+    squareFrame.removeAttribute('src');
+    squareMat.style.removeProperty('background-image');
     for (const canvas of [detailCanvas, squareCanvas]) canvas.width = canvas.height = 1;
     frame.value = theme.defaultFrame;
     mat.value = theme.defaultMat;
@@ -63,19 +74,8 @@
     cropControls.hidden = crop.value === 'original';
     get('editor-empty').hidden = Boolean(original);
     get('editor-preview').hidden = !original;
-    get('editor-finish').disabled = !original;
+    get('editor-finish').disabled = !original || paintedDecoration?.key !== decorationKey();
     if (!original) return;
-
-    const [left, top, right, bottom] = theme.frameOpenings[frame.value];
-    editor.style.setProperty('--frame-image', `url('${theme.assets[frame.value]}')`);
-    editor.style.setProperty('--frame-slice', frame.value === 'frame-antique' ? '28%' : '24%');
-    editor.style.setProperty('--mat-image', `url('${theme.assets[mat.value]}')`);
-    squareFrame.src = theme.assets[frame.value];
-    Object.assign(squareMat.style, {
-      left: `${(left - .008) * 100}%`, top: `${(top - .008) * 100}%`,
-      width: `${(right - left + .016) * 100}%`, height: `${(bottom - top + .016) * 100}%`,
-      backgroundImage: `url('${theme.assets[mat.value]}')`,
-    });
 
     const { naturalWidth, naturalHeight } = original;
     const ratio = ratios[crop.value];
@@ -88,6 +88,102 @@
     draw(squareCanvas, detailCanvas, 0, 0, detailCanvas.width, detailCanvas.height);
     const filter = `brightness(${brightness.value}%) saturate(${saturation.value}%)`;
     detailCanvas.style.filter = squareCanvas.style.filter = filter;
+    updateDecoration();
+  }
+
+  function decorationKey() {
+    return frame.value + '/' + mat.value;
+  }
+
+  function decodeAsset(key) {
+    if (!decodedAssets.has(key)) {
+      const asset = new Image();
+      asset.src = theme.assets[key];
+      const ready = asset.decode().then(() => asset).catch(error => {
+        decodedAssets.delete(key);
+        throw error;
+      });
+      decodedAssets.set(key, ready);
+    }
+    return decodedAssets.get(key);
+  }
+
+  function drawFrame() {
+    if (!paintedDecoration || !editor.open) return;
+    const { image, frameKey } = paintedDecoration;
+    const width = detailFrame.clientWidth;
+    const height = detailFrame.clientHeight;
+    const edge = parseFloat(getComputedStyle(detailFrame).paddingTop);
+    if (!width || !height || !edge) return;
+    const resolution = Math.min(devicePixelRatio || 1, 2);
+    frameLayer.width = Math.round(width * resolution);
+    frameLayer.height = Math.round(height * resolution);
+    const context = frameLayer.getContext('2d');
+    context.scale(frameLayer.width / width, frameLayer.height / height);
+
+    // Uniformly scale each corner and repeat only the edge strips.
+    const sourceSize = image.naturalWidth;
+    const slice = Math.round(sourceSize * (frameKey === 'frame-antique' ? .28 : .24));
+    const far = sourceSize - slice;
+    const middle = far - slice;
+    const tile = middle * edge / slice;
+    for (const [sourceX, x] of [[0, 0], [far, width - edge]]) {
+      for (const [sourceY, y] of [[0, 0], [far, height - edge]]) {
+        context.drawImage(image, sourceX, sourceY, slice, slice, x, y, edge, edge);
+      }
+    }
+
+    const middleWidth = width - 2 * edge;
+    const middleHeight = height - 2 * edge;
+    for (let x = 0; x < middleWidth; x += tile) {
+      const drawn = Math.min(tile, middleWidth - x);
+      const sourceLength = drawn * slice / edge;
+      for (const [sourceY, y] of [[0, 0], [far, height - edge]]) {
+        context.drawImage(image, slice, sourceY, sourceLength, slice, edge + x, y, drawn, edge);
+      }
+    }
+    for (let y = 0; y < middleHeight; y += tile) {
+      const drawn = Math.min(tile, middleHeight - y);
+      const sourceLength = drawn * slice / edge;
+      for (const [sourceX, x] of [[0, 0], [far, width - edge]]) {
+        context.drawImage(image, sourceX, slice, slice, sourceLength, x, edge + y, edge, drawn);
+      }
+    }
+  }
+
+  async function updateDecoration() {
+    const key = decorationKey();
+    if (paintedDecoration?.key === key) {
+      pendingDecoration = undefined;
+      drawFrame();
+      get('editor-finish').disabled = false;
+      return;
+    }
+    if (pendingDecoration?.key === key) return;
+    const frameKey = frame.value;
+    const matKey = mat.value;
+    const request = { key };
+    pendingDecoration = request;
+    get('editor-finish').disabled = true;
+    try {
+      const [image, matImage] = await Promise.all([decodeAsset(frameKey), decodeAsset(matKey)]);
+      if (pendingDecoration !== request || !original) return;
+      paintedDecoration = { key, image, frameKey };
+      const [left, top, right, bottom] = theme.frameOpenings[frameKey];
+      squareFrame.src = image.src;
+      detailMatImage.src = matImage.src;
+      Object.assign(squareMat.style, {
+        left: `${(left - .008) * 100}%`, top: `${(top - .008) * 100}%`,
+        width: `${(right - left + .016) * 100}%`, height: `${(bottom - top + .016) * 100}%`,
+        backgroundImage: `url('${matImage.src}')`,
+      });
+      drawFrame();
+      get('editor-finish').disabled = false;
+    } catch {
+      if (pendingDecoration === request) status('額縁または台紙を表示できません。選び直してください。');
+    } finally {
+      if (pendingDecoration === request) pendingDecoration = undefined;
+    }
   }
 
   async function choose(source, isFile = false) {
@@ -186,7 +282,10 @@
     if (event.currentTarget.value) choose(event.currentTarget.value);
     event.currentTarget.value = '';
   });
-  for (const control of [frame, mat, crop, region, horizontal, vertical, brightness, saturation]) {
+  for (const control of [frame, mat, crop]) {
+    control.addEventListener('change', render);
+  }
+  for (const control of [region, horizontal, vertical, brightness, saturation]) {
     control.addEventListener('input', render);
   }
   for (const id of ['editor-frame', 'editor-mat']) {
@@ -199,6 +298,7 @@
     option.textContent = tile.querySelector('.name').textContent;
     get('editor-sample').append(option);
   }
+  new ResizeObserver(drawFrame).observe(detailFrame);
   resetDraft();
   entry.hidden = false;
   get('editor-entry-static').hidden = true;
