@@ -31,3 +31,14 @@ TASK-003 では、指定候補の公開掲載情報を照合した。App Store �
 - hobbyDB の比較は公式ヘルプに基づく。[展示形式](https://www.hobbydb.com/help/showcase/folder-list-and-items-view) · [リスト](https://www.hobbydb.com/help/collection-management/how-to-create-and-manage-lists) · [公開設定](https://www.hobbydb.com/help/collection-management/collection-privacy-whats-public-and-whats-private) · [追加方法](https://www.hobbydb.com/help/collection-management/adding-to-your-collection) · [所有品管理](https://www.hobbydb.com/help/collection-management/collection-management)
 
 個人の博物館という比喩は Muuseo と、展示の分類・階層は hobbyDB と重なる。日替わりのお題は両写真アプリと重なる。GALUNO の検証仮説は、任意のお題と1日1品を入口に、持ち物ごとの短い展示ラベルを積み重ねる体験。詳細は [個人展示室の設計案](EXHIBITION_DESIGN.md)。
+
+## TASK-005 クラシックテーマ試作の再照合
+
+確認日 2026-12-13（UTC）。承認済み runtime は、装飾壁・正方形の額装・台紙を選び、架空の持ち物9点を3列で展示する試作。以下は公開資料との照合結果。
+
+- Muuseo の運営元発表は「クラウドミュージアム」での収集品投稿を記載。個人展示のコンセプトが重なる。本体 /home は引き続き 403 のため、現行画面、額縁・壁紙の機能、配色と配置の類似性は未確認。[運営元発表](https://www.atpress.ne.jp/news/277216) · [本体](https://muuseo.com/home)
+- Shootbox は共通のお題をチケット風に表示し、プロフィールを投稿履歴として見せる。作品を複数並べる用途は近い。公式説明で確認した画面形式はチケット・写真カード・アーカイブ。[公式サイト](https://shootbox.app/)
+- What We Saw は投稿の公開後に共同モザイクを見せる。写真が並ぶ点は共通し、公式説明で確認した展示単位は日替わりのお題。[公式サイト](https://whatwesaw.hyperdesigned.dev/)
+- hobbyDB は個々の所有品またはフォルダーと未分類品を表示する。所有品の一覧展示が重なる。公式ヘルプではフォルダーと画像、公開設定を説明している。[公式ヘルプ](https://www.hobbydb.com/help/showcase/folder-list-and-items-view)
+
+実機での画面比較、他の外観テーマ、名称・商標の抵触は未検証。上記は近接点の記録であり、商標や混同の有無の判定は TASK-001 に残す。

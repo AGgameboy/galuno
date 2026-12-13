@@ -61,3 +61,15 @@ TASK-004 の比較・承認用。GALUNO は暫定名称。3案とも未承認。
 
 - AG 承認待ち。美術館型の採否、注目枠と既定順、分類・展示棚、評価の有無と表示、ラベルの項目、公開範囲と既定値、日付境界を承認対象とする。
 - 未検証。Muuseo の現行画面、競合の未確認欄、日英の操作性、支援技術での確認、実機の画像負荷、試作での失敗条件の判定、名称・商標（TASK-001）。
+
+## TASK-005 クラシックテーマ試作
+
+2026-12-12 の追加指示に従い、承認済み runtime の3列展示を静的な比較・確認用ページとして収録した。壁紙3色・額縁3種・台紙4種と、画廊のヘッダー・下部ナビゲーション・3列配置は受領版の仕様を使用。受領版と同じ初期展示を HTML に配置し、JavaScript 無効でも閲覧できる。JavaScript 有効時は外観の切替ができる。名称・商標は暫定。展示品は受領版の図形 SVG 9点。
+
+クローン先のルートで `python3 -m http.server 3000 --bind 127.0.0.1` を実行し、`http://127.0.0.1:3000/previews/classic/` を開く。[試作ファイル](../previews/classic/index.html)
+
+Chromium のビューポートで取得した初期画面。[320px](screenshots/classic-320.png) · [390px](screenshots/classic-390.png) · [768px](screenshots/classic-768.png)
+
+### GitHub Pages
+
+配信ワークフローは `previews/classic/` のみを配信し、手動実行に対応する。リポジトリ管理者が現行プランで利用可能な場合は、**Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定し、**Actions → Classic preview Pages → Run workflow** で `main` を指定する。発行された URL はワークフローのデプロイ出力で確認する。設定画面がプラン変更やリポジトリ公開設定の変更を求める場合は、現行条件のまま公開を保留する。[Pages の利用条件](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) · [配信元の設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
