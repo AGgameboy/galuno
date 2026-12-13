@@ -53,3 +53,14 @@ TASK-003 では、指定候補の公開掲載情報を照合した。App Store �
 - hobbyDB は所有品をまとめて閲覧できる点が近い。公式ヘルプで確認した選択肢はアイテム表示とリスト・フォルダー表示。[公式ヘルプ](https://www.hobbydb.com/help/showcase/folder-list-and-items-view)
 
 公開資料の記述を比較した。現行アプリの実機検証と名称・商標の判断は未実施。
+
+## TASK-007 作品詳細の照合
+
+確認日 2026-12-13（UTC）。既存のクラシック装飾を使った作品詳細について、近い操作を公式資料と照合した。
+
+- Muuseo は収集品の投稿・展示用途が近い。サイトが HTTP 403 のため、現行の作品詳細、額装切替、拡大操作、見た目の類似性は未確認。[本体](https://muuseo.com/home) · [運営元発表](https://www.atpress.ne.jp/news/277216)
+- Shootbox は写真カードの裏面で詳細を示し、写真のピンチ拡大といいねを案内している。拡大・評価操作は重なる。GALUNO の試作では額装された展示品から詳細に入り、全画面では枠を外す。[開発元の説明](https://apps.apple.com/us/app/shootbox-by-shoebox/id6760217170)
+- What We Saw は共同モザイクから個別写真を閲覧でき、写真に拍手を送れる。写真単体の閲覧と反応が重なる。[開発元の説明](https://apps.apple.com/us/app/what-we-saw-daily-photo-quest/id6797252874)
+- hobbyDB は Showcase の個別アイテム表示やリスト・フォルダー表示を案内している。持ち物を個別に閲覧する用途が近い。[公式ヘルプ](https://www.hobbydb.com/help/showcase/folder-list-and-items-view)
+
+競合の画面素材は使用していない。競合アプリの現行実機画面、外観の混同の有無、商標は未検証。
