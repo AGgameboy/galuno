@@ -73,3 +73,9 @@ Chromium のビューポートで取得した初期画面。[320px](screenshots/
 ### GitHub Pages
 
 配信ワークフローは `previews/classic/` のみを配信し、手動実行に対応する。リポジトリ管理者が現行プランで利用可能な場合は、**Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定し、**Actions → Classic preview Pages → Run workflow** で `main` を指定する。発行された URL はワークフローのデプロイ出力で確認する。設定画面がプラン変更やリポジトリ公開設定の変更を求める場合は、現行条件のまま公開を保留する。[Pages の利用条件](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) · [配信元の設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## TASK-006 実物写真展示
+
+写真9点を、再配布条件を確認した Wikimedia Commons の原典から選定。承認済みの壁紙・額縁・台紙・装飾・共通UIを維持し、展示画像のみ縮小・WebP化して画像メタデータを除去した。[画像ごとの原典、クレジット、ライセンス、取得日](../previews/classic/credits.html)
+
+Chromium で左右余白 12→14 CSS px、作品間隔 12×8→14×10 CSS px、作品名 12→13 CSS px の組み合わせを追加で比較した。320・390・768px で横はみ出しはなかった。公開版は承認済みの数値を使用する。候補の採用と写真展示の外観は AG 承認待ち。
