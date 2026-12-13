@@ -64,3 +64,14 @@ TASK-003 では、指定候補の公開掲載情報を照合した。App Store �
 - hobbyDB は Showcase の個別アイテム表示やリスト・フォルダー表示を案内している。持ち物を個別に閲覧する用途が近い。[公式ヘルプ](https://www.hobbydb.com/help/showcase/folder-list-and-items-view)
 
 競合の画面素材は使用していない。競合アプリの現行実機画面、外観の混同の有無、商標は未検証。
+
+## TASK-008 投稿・編集の照合
+
+確認日 2026-12-13（UTC）。開発元・運営元の公開資料から、写真選択、加工、投稿、展示の導線を比較した。
+
+- Shootbox の開発元は撮影またはライブラリからの選択と、撮影前に見られるフィルム風の表現を案内。写真選択と外観のプレビューが重なる。GALUNO は額縁・台紙と一覧／詳細のプレビューに重点を置く。[公式サイト](https://shootbox.app/) · [App Store](https://apps.apple.com/us/app/shootbox-by-shoebox/id6760217170)
+- What We Saw は共通のお題に沿って写真を投稿し、公開後にモザイクを閲覧する。写真を用意して展示へ進む点が近い。公式の公開説明で編集画面の配置や額縁・台紙の選択は確認できなかった。[公式サイト](https://whatwesaw.hyperdesigned.dev/)
+- Snapseed の公式ヘルプは切り抜きや明るさなどの編集機能を案内している。画像加工の基本操作が重なる。GALUNO の加工は投稿試作内の調整項目として扱う。[公式ヘルプ](https://support.google.com/snapseed/answer/3112888?hl=en)
+- Muuseo は収集品の投稿用途が近い。本体は HTTP 403 のため、現行の投稿・編集画面と具体外観は比較できなかった。[本体](https://muuseo.com/home) · [運営元発表](https://www.atpress.ne.jp/news/277216)
+
+各サービスの実機操作による比較、外観の混同の有無、商標は未検証。競合の素材は使用していない。
