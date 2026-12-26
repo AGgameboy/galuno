@@ -15,6 +15,7 @@
   const detailCanvas = get('editor-detail-canvas');
   const detailFrame = get('editor-detail-frame');
   const frameLayer = get('editor-frame-layer');
+  const stage = detailFrame.parentElement;
   const detailMatImage = get('editor-detail-mat-image');
   const squareCanvas = get('editor-square-canvas');
   const squareFrame = get('editor-square-frame');
@@ -23,14 +24,18 @@
   let original;
   let selection = 0;
   let pendingDecoration;
+  let cancelChoiceGesture;
+  let closeChoicePanel;
   let paintedDecoration;
   const decodedAssets = new Map();
+  const syncChoiceLabels = [];
 
   function status(message) {
     get('editor-status').textContent = message;
   }
 
   function showMode(review) {
+    if (review) closeChoicePanel?.();
     get('editor-controls').hidden = review;
     get('editor-review').hidden = !review;
     get('editor-square-preview').hidden = !review;
@@ -71,6 +76,7 @@
   }
 
   function render() {
+    syncChoiceLabels.forEach(sync => sync());
     cropControls.hidden = crop.value === 'original';
     get('editor-empty').hidden = Boolean(original);
     get('editor-preview').hidden = !original;
@@ -111,19 +117,41 @@
   function drawFrame() {
     if (!paintedDecoration || !editor.open) return;
     const { image, frameKey } = paintedDecoration;
-    const width = detailFrame.clientWidth;
-    const height = detailFrame.clientHeight;
-    const edge = parseFloat(getComputedStyle(detailFrame).paddingTop);
-    if (!width || !height || !edge) return;
+    if (!stage.clientWidth) return;
+    const sourceSize = image.naturalWidth;
+    const slice = Math.round(sourceSize * (frameKey === 'frame-antique' ? .28 : .24));
+    const [left, top, right, bottom] = theme.frameOpenings[frameKey];
+    const ratios = [left, top, 1 - right, 1 - bottom].map(part => part * sourceSize / slice);
+    const horizontalInset = ratios[0] + ratios[2];
+    const verticalInset = ratios[1] + ratios[3];
+    const ratio = detailCanvas.width / detailCanvas.height;
+    const photoFit = parseFloat(getComputedStyle(editor).getPropertyValue('--editor-photo-fit')) / 100;
+    const maxOpeningHeight = editor.clientHeight * .34 / photoFit;
+    // Keep corners from overlapping even for very wide or narrow photos.
+    const edge = Math.min(
+      Math.max(28, Math.min(innerWidth * .09, 64)),
+      stage.clientWidth / 2,
+      stage.clientWidth / (horizontalInset + ratio * (2 - verticalInset)),
+      maxOpeningHeight * ratio / (2 - horizontalInset),
+      maxOpeningHeight / (2 - verticalInset),
+    );
+    const insets = ratios.map(part => part * edge);
+    const [openingLeft, openingTop, openingRight, openingBottom] = insets;
+    const openingWidth = Math.min(stage.clientWidth - openingLeft - openingRight, maxOpeningHeight * ratio);
+    const width = openingWidth + openingLeft + openingRight;
+    const height = openingWidth / ratio + openingTop + openingBottom;
+    detailFrame.style.width = `${width}px`;
+    detailFrame.style.height = `${height}px`;
+    ['left', 'top', 'right', 'bottom'].forEach((side, index) => {
+      detailFrame.style.setProperty(`--opening-${side}`, `${insets[index]}px`);
+    });
     const resolution = Math.min(devicePixelRatio || 1, 2);
-    frameLayer.width = Math.round(width * resolution);
-    frameLayer.height = Math.round(height * resolution);
+    frameLayer.width = Math.max(1, Math.round(width * resolution));
+    frameLayer.height = Math.max(1, Math.round(height * resolution));
     const context = frameLayer.getContext('2d');
     context.scale(frameLayer.width / width, frameLayer.height / height);
 
     // Uniformly scale each corner and repeat only the edge strips.
-    const sourceSize = image.naturalWidth;
-    const slice = Math.round(sourceSize * (frameKey === 'frame-antique' ? .28 : .24));
     const far = sourceSize - slice;
     const middle = far - slice;
     const tile = middle * edge / slice;
@@ -173,8 +201,8 @@
       squareFrame.src = image.src;
       detailMatImage.src = matImage.src;
       Object.assign(squareMat.style, {
-        left: `${(left - .008) * 100}%`, top: `${(top - .008) * 100}%`,
-        width: `${(right - left + .016) * 100}%`, height: `${(bottom - top + .016) * 100}%`,
+        left: `${left * 100}%`, top: `${top * 100}%`,
+        width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`,
         backgroundImage: `url('${matImage.src}')`,
       });
       drawFrame();
@@ -211,6 +239,7 @@
 
   function syncEditor() {
     if (location.hash !== '#edit') {
+      closeChoicePanel?.();
       if (editor.open) {
         selection++;
         sourceInput.value = '';
@@ -298,7 +327,110 @@
     option.textContent = tile.querySelector('.name').textContent;
     get('editor-sample').append(option);
   }
-  new ResizeObserver(drawFrame).observe(detailFrame);
+  function setupChoice(select) {
+    const label = select.getAttribute('aria-label');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = select.id + '-trigger';
+    trigger.className = 'editor-choice-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const panel = document.createElement('div');
+    panel.id = select.id + '-options';
+    panel.className = 'editor-choice-options';
+    panel.hidden = true;
+    trigger.setAttribute('aria-controls', panel.id);
+    select.after(trigger, panel);
+    const options = [...select.options].filter(option => option.value);
+    const buttons = options.map(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option.text;
+      panel.append(button);
+      bindIntent(button, () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        sync();
+        close(true);
+      });
+      return button;
+    });
+
+    function sync() {
+      const option = select.selectedOptions[0];
+      trigger.textContent = option?.text || label;
+      trigger.setAttribute('aria-label', label + '：' + trigger.textContent);
+      buttons.forEach((button, index) => {
+        button.setAttribute('aria-pressed', String(select.value === options[index].value));
+      });
+    }
+
+    function close(restoreFocus = false) {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      closeChoicePanel = undefined;
+      cancelChoiceGesture?.();
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    bindIntent(trigger, () => {
+      if (!panel.hidden) {
+        close();
+        return;
+      }
+      closeChoicePanel?.();
+      closeChoicePanel = close;
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    });
+
+    select.parentElement.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || panel.hidden) return;
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    });
+    syncChoiceLabels.push(sync);
+  }
+
+  function bindIntent(button, activate) {
+    let gesture;
+    let ready = false;
+    function cancel() {
+      gesture = undefined;
+      ready = false;
+    }
+    button.addEventListener('pointerdown', event => {
+      cancelChoiceGesture?.();
+      if (!event.isPrimary || event.button !== 0) return;
+      cancelChoiceGesture = cancel;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
+    });
+    function moved(event) {
+      return Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 10;
+    }
+    button.addEventListener('pointermove', event => {
+      if (gesture?.id === event.pointerId && moved(event)) cancel();
+    });
+    button.addEventListener('pointerup', event => {
+      if (gesture?.id !== event.pointerId) return;
+      ready = !moved(event) && performance.now() - gesture.time < 500 &&
+        button.contains(document.elementFromPoint(event.clientX, event.clientY));
+      gesture = undefined;
+    });
+    button.addEventListener('pointerleave', () => { if (gesture) cancel(); });
+    for (const type of ['pointercancel', 'contextmenu']) button.addEventListener(type, cancel);
+    button.addEventListener('click', event => {
+      const intentional = event.isTrusted && (event.detail === 0 || ready);
+      cancel();
+      if (intentional) activate();
+    });
+  }
+
+  for (const id of ['editor-sample', 'editor-frame', 'editor-mat', 'editor-crop']) setupChoice(get(id));
+  addEventListener('resize', () => { cancelChoiceGesture?.(); drawFrame(); });
+  editor.addEventListener('scroll', () => cancelChoiceGesture?.(), { capture: true });
+  new ResizeObserver(drawFrame).observe(stage);
   resetDraft();
   entry.hidden = false;
   get('editor-entry-static').hidden = true;

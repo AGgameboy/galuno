@@ -108,3 +108,18 @@ Chromium の詳細画面。[320px・縦長](screenshots/detail-final-320.png) ·
 
 - Chromium の描画証跡。[320px](screenshots/editor-live-chromium-320.jpg) · [390px](screenshots/editor-live-chromium-390.jpg) · [768px](screenshots/editor-live-chromium-768.jpg)
 - Linux WebKit の描画証跡。[320px](screenshots/editor-live-webkit-320.jpg) · [390px](screenshots/editor-live-webkit-390.jpg) · [768px](screenshots/editor-live-webkit-768.jpg)
+
+### TASK-008 台紙余白の統一
+
+編集の詳細と、完了後の正方形一覧プレビューでは、額縁の有効開口に対して写真を収める領域を縦横87%に設定する。基本余白は各辺6.5%。詳細では開口を写真と同じ比率にする。一覧では正方形の額縁を使い、写真の縦横比を保って中央に収めるため、基本余白に加えて縦長なら左右、横長なら上下に余白が生じる。
+
+額縁原画の開口座標から有効開口を計算する。詳細では四隅と辺の拡大率を開口座標に適用し、可用幅と高さから額縁と開口の寸法を決める。写真の表示領域と実際の画像比率から基本余白と追加余白を測定し、編集中・完了後のスクリーンショットで照合した。
+
+編集のサンプル・額縁・台紙・トリミングは、明示的な押下で開くボタン式の選択パネルを使う。スクロール・ドラッグ・長押し・キャンセル・リサイズでは開くための入力を取り消す。PCではクリック、Enter・Space、Escapeで操作できる。
+
+描画とタッチ模擬試験は [検証スクリプト](../scripts/verify-editor-mat.cjs) を使用した。ローカルで `python3 -m http.server 3420 --directory previews/classic` を起動し、Playwright 環境で `node scripts/verify-editor-mat.cjs` を実行する。Linux WebKit は `GALUNO_ENGINE=webkit` を指定する。
+
+- 懐中時計、768px、真鍮とアイボリーの完了後プレビュー。[修正前](screenshots/editor-mat-watch-before.png) · [修正後](screenshots/editor-mat-watch-after.png)
+- Chromium の実描画。[320px](screenshots/editor-mat-chromium-320.jpg) · [390px](screenshots/editor-mat-chromium-390.jpg) · [768px](screenshots/editor-mat-chromium-768.jpg)
+- Linux WebKit の実描画。[320px](screenshots/editor-mat-webkit-320.jpg) · [390px](screenshots/editor-mat-webkit-390.jpg) · [768px](screenshots/editor-mat-webkit-768.jpg)
+- 3画面幅、3写真比率、各12組合せの [開口と四辺の測定値](screenshots/editor-mat-measurements.csv)。

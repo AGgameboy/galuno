@@ -84,9 +84,9 @@
           <h2>展示する写真</h2>
           <div class="editor-choices">
             <label class="editor-file"><input type="file" id="editor-file" accept="image/jpeg,image/png,image/webp"><span>端末の写真を選ぶ</span></label>
-            <label class="editor-control">サンプル
-              <select id="editor-sample"><option value="">作品を選ぶ</option></select>
-            </label>
+            <div class="editor-control">サンプル
+              <select id="editor-sample" aria-label="サンプル" hidden><option value="">作品を選ぶ</option></select>
+            </div>
           </div>
           <p class="editor-note">端末の写真はこのページ内で一時処理します。位置情報の除去、顔検知、安全検査は行っていません。</p>
           <details><summary>展示できる写真</summary>
@@ -94,16 +94,16 @@
           </details>
         </div>
         <div class="editor-panel editor-choices">
-          <label class="editor-control">額縁<select id="editor-frame"></select></label>
-          <label class="editor-control">台紙<select id="editor-mat"></select></label>
+          <div class="editor-control">額縁<select id="editor-frame" aria-label="額縁" hidden></select></div>
+          <div class="editor-control">台紙<select id="editor-mat" aria-label="台紙" hidden></select></div>
         </div>
         <details class="editor-panel"><summary>トリミングと画像加工</summary>
-          <label class="editor-control">トリミング
-            <select id="editor-crop">
+          <div class="editor-control">トリミング
+            <select id="editor-crop" aria-label="トリミング" hidden>
               <option value="original">写真全体</option><option value="portrait">縦長 3:4</option>
               <option value="landscape">横長 4:3</option><option value="square">正方形</option>
             </select>
-          </label>
+          </div>
           <div class="editor-choices" id="editor-crop-controls" hidden>
             <label class="editor-control">範囲<input id="editor-region" type="range" min="30" max="100" value="100"></label>
             <label class="editor-control">横の位置<input id="editor-x" type="range" min="0" max="100" value="50"></label>
