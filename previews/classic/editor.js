@@ -149,32 +149,26 @@
     frameLayer.width = Math.max(1, Math.round(width * resolution));
     frameLayer.height = Math.max(1, Math.round(height * resolution));
     const context = frameLayer.getContext('2d');
-    context.scale(frameLayer.width / width, frameLayer.height / height);
-
-    // Uniformly scale each corner and repeat only the edge strips.
+    const border = Math.min(Math.round(edge * resolution), Math.floor(Math.min(frameLayer.width, frameLayer.height) / 2));
     const far = sourceSize - slice;
-    const middle = far - slice;
-    const tile = middle * edge / slice;
-    for (const [sourceX, x] of [[0, 0], [far, width - edge]]) {
-      for (const [sourceY, y] of [[0, 0], [far, height - edge]]) {
-        context.drawImage(image, sourceX, sourceY, slice, slice, x, y, edge, edge);
-      }
-    }
+    const source = [0, slice, far, sourceSize];
+    const columns = [0, border, frameLayer.width - border, frameLayer.width];
+    const rows = [0, border, frameLayer.height - border, frameLayer.height];
 
-    const middleWidth = width - 2 * edge;
-    const middleHeight = height - 2 * edge;
-    for (let x = 0; x < middleWidth; x += tile) {
-      const drawn = Math.min(tile, middleWidth - x);
-      const sourceLength = drawn * slice / edge;
-      for (const [sourceY, y] of [[0, 0], [far, height - edge]]) {
-        context.drawImage(image, slice, sourceY, sourceLength, slice, edge + x, y, drawn, edge);
-      }
-    }
-    for (let y = 0; y < middleHeight; y += tile) {
-      const drawn = Math.min(tile, middleHeight - y);
-      const sourceLength = drawn * slice / edge;
-      for (const [sourceX, x] of [[0, 0], [far, width - edge]]) {
-        context.drawImage(image, sourceX, slice, slice, sourceLength, x, edge + y, edge, drawn);
+    // Map each original edge once, retaining its gradient and matching both corners.
+    // Shared device-pixel boundaries avoid fractional gaps between adjacent slices.
+    for (let row = 0; row < 3; row++) {
+      for (let column = 0; column < 3; column++) {
+        if (row === 1 && column === 1) continue;
+        const targetWidth = columns[column + 1] - columns[column];
+        const targetHeight = rows[row + 1] - rows[row];
+        if (!targetWidth || !targetHeight) continue;
+        context.drawImage(
+          image,
+          source[column], source[row],
+          source[column + 1] - source[column], source[row + 1] - source[row],
+          columns[column], rows[row], targetWidth, targetHeight,
+        );
       }
     }
   }

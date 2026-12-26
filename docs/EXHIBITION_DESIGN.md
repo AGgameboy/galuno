@@ -123,3 +123,12 @@ Chromium の詳細画面。[320px・縦長](screenshots/detail-final-320.png) ·
 - Chromium の実描画。[320px](screenshots/editor-mat-chromium-320.jpg) · [390px](screenshots/editor-mat-chromium-390.jpg) · [768px](screenshots/editor-mat-chromium-768.jpg)
 - Linux WebKit の実描画。[320px](screenshots/editor-mat-webkit-320.jpg) · [390px](screenshots/editor-mat-webkit-390.jpg) · [768px](screenshots/editor-mat-webkit-768.jpg)
 - 3画面幅、3写真比率、各12組合せの [開口と四辺の測定値](screenshots/editor-mat-measurements.csv)。
+
+### TASK-008 額縁の継ぎ目
+
+編集の詳細プレビューでは、原画の辺を四隅の間に一度ずつ描く。辺に沿う方向だけを拡縮し、原画の光沢が途中で繰り返されないようにする。四隅は同率で拡縮し、接続位置は共通のデバイスピクセル境界を使う。反復や最後の切り詰めではグラデーションがさかのぼり、境界だけをぼかしても原因が残る。辺を一度描く方式では、辺の模様の間隔が枠の形状に応じて変わる。
+
+懐中時計と真鍮枠の [修正前後](screenshots/editor-frame-seams-watch.jpg) と [四辺・四隅の拡大](screenshots/editor-frame-seams-joints.jpg)。[承認済みの作品詳細](screenshots/approved-detail-frame-seams.jpg) にも反復由来の境目が見える。今回の修正前後でその画面の画像は一致した。作品詳細の変更は AG 承認待ち。
+
+- Chromium の実描画。[320px](screenshots/editor-mat-seams-chromium-320.jpg) · [390px](screenshots/editor-mat-seams-chromium-390.jpg) · [768px](screenshots/editor-mat-seams-chromium-768.jpg)
+- Linux WebKit の実描画。[320px](screenshots/editor-mat-seams-webkit-320.jpg) · [390px](screenshots/editor-mat-seams-webkit-390.jpg) · [768px](screenshots/editor-mat-seams-webkit-768.jpg)
